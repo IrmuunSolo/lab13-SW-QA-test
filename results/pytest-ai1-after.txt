@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/artical/Documents/ПХ-ийнБаталгаа ба туршилт/Lab 13/lab13-SW-QA-test
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 129 items
+
+tests_ai1/test_calc.py ................................................. [ 37%]
+...............................................xxxx.......x............. [ 93%]
+........                                                                 [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-after.json
+=========================== short test summary info ============================
+XFAIL tests_ai1/test_calc.py::test_total_score_out_of_range_raises[lab-40.01] - calc.py accepts lab scores above 40
+XFAIL tests_ai1/test_calc.py::test_total_score_out_of_range_raises[lab-41] - calc.py accepts lab scores above 40
+XFAIL tests_ai1/test_calc.py::test_total_score_out_of_range_raises[lab-45] - calc.py accepts lab scores above 40
+XFAIL tests_ai1/test_calc.py::test_total_score_out_of_range_raises[lab-50] - calc.py accepts lab scores above 40
+XFAIL tests_ai1/test_calc.py::test_total_score_never_exceeds_100 - calc.py accepts lab scores above 40
+======================== 124 passed, 5 xfailed in 0.24s ========================
+
+pytest exit code: 0
+tee exit code: 0

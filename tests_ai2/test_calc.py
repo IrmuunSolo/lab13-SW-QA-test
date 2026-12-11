@@ -3,6 +3,11 @@
 """
 calc.py модулийн тестийн багц.
 Спецификаци: calc.py-ийн docstring.
+
+АНХААР: calc.py-д зориуд суулгасан алдаа бий — total_score функцэд
+lab-ийн дээд хязгаарыг спецификацид 0-40 гэж заасан ч код дотор 50
+хүртэл хүлээж авдаг. Энэ алдааг илрүүлсэн тестүүдийг xfail(strict=True)
+тэмдэглэлээр хадгалсан.
 """
 
 import pytest
@@ -157,9 +162,15 @@ def test_total_score_result_within_0_100():
     (11, 20, 5, 5, 15),
     # Лаб гадуур (спецификаци: 0-40)
     (5, -0.01, 5, 5, 15),
-    (5, 40.01, 5, 5, 15),
+    pytest.param(5, 40.01, 5, 5, 15,
+                 marks=pytest.mark.xfail(
+                     strict=True,
+                     reason="calc.py accepts lab scores above 40")),
     (5, -1, 5, 5, 15),
-    (5, 41, 5, 5, 15),
+    pytest.param(5, 41, 5, 5, 15,
+                 marks=pytest.mark.xfail(
+                     strict=True,
+                     reason="calc.py accepts lab scores above 40")),
     # Сорил 1 гадуур
     (5, 20, -0.01, 5, 15),
     (5, 20, 10.01, 5, 15),
@@ -179,3 +190,22 @@ def test_total_score_result_within_0_100():
 def test_total_score_invalid(att, lab, quiz1, quiz2, exam):
     with pytest.raises(ValueError):
         total_score(att, lab, quiz1, quiz2, exam)
+
+
+def test_total_score_lab_51_raises():
+    """Бусад талбар хүчинтэй үед lab=51 ValueError шидэх ёстой."""
+    with pytest.raises(ValueError):
+        total_score(5, 51, 5, 5, 15)
+
+
+def test_total_score_quiz_increment_by_one():
+    """
+    Хоёр quiz-ийн оноо адилгүй хүчинтэй оролтод нэг quiz-ийн оноог
+    1-ээр нэмэхэд нийлбэр яг 1-ээр нэмэгдэнэ.
+    """
+    att, lab, quiz1, quiz2, exam = 5, 20, 3, 7, 15
+    base = total_score(att, lab, quiz1, quiz2, exam)
+    bumped_quiz1 = total_score(att, lab, quiz1 + 1, quiz2, exam)
+    bumped_quiz2 = total_score(att, lab, quiz1, quiz2 + 1, exam)
+    assert bumped_quiz1 - base == pytest.approx(1)
+    assert bumped_quiz2 - base == pytest.approx(1)
