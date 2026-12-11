@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/artical/Documents/ПХ-ийнБаталгаа ба туршилт/Lab 13/lab13-SW-QA-test
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 20 items
+
+tests_pynguin/test_calc.py ....................                          [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      3     30      3    91%   51, 53, 55
+-----------------------------------------------------
+TOTAL        39      3     30      3    91%
+Coverage JSON written to file results/cov-pynguin.json
+============================== 20 passed in 1.19s ==============================
