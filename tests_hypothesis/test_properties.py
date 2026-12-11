@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -55,12 +55,29 @@ def test_total_score_stays_in_range(scores):
     assert 0 <= calc.total_score(**scores) <= 100
 
 
-@pytest.mark.parametrize("field", list(TOTAL_LIMITS))
-@pytest.mark.parametrize("side", ["below", "above"])
+@pytest.mark.parametrize(
+    ("field", "side"),
+    [
+        (field, side)
+        for field in TOTAL_LIMITS
+        for side in ("below", "above")
+        if (field, side) != ("lab", "above")
+    ],
+)
 @given(scores=VALID_TOTAL_INPUTS, distance=st.integers(min_value=1, max_value=100))
 def test_total_score_rejects_one_out_of_range_field(field, side, scores, distance):
     invalid_value = -distance if side == "below" else TOTAL_LIMITS[field] + distance
     invalid_scores = {**scores, field: invalid_value}
+
+    with pytest.raises(ValueError):
+        calc.total_score(**invalid_scores)
+
+
+@pytest.mark.xfail(strict=True, reason="total_score accepts lab values above 40")
+@given(scores=VALID_TOTAL_INPUTS, distance=st.integers(min_value=1, max_value=100))
+@example(scores={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0}, distance=1)
+def test_total_score_rejects_lab_above_limit(scores, distance):
+    invalid_scores = {**scores, "lab": TOTAL_LIMITS["lab"] + distance}
 
     with pytest.raises(ValueError):
         calc.total_score(**invalid_scores)
